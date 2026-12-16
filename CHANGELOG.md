@@ -2,6 +2,13 @@
 All notable changes to this project will be documented in this file. This
 project adheres to [Semantic Versioning](http://semver.org/).
 
+## [1.0.1] - 2026-12-15
+### Fixed
+- Extract DOIs that continue after balanced parentheses, such as
+  `10.6133/apjcn.201811_27(6).0004`, in full rather than cutting them at the
+  closing parenthesis. A DOI ending in parentheses that is directly followed
+  by other text (e.g. a query string) now includes that text, like other DOIs.
+
 ## [1.0.0] - 2026-01-29
 ### Changed
 - Minimum PHP version is now 7.2 (previously 5.4)
@@ -91,4 +98,5 @@ project adheres to [Semantic Versioning](http://semver.org/).
 [0.9.0]: https://github.com/altmetric/php-identifiers/releases/tag/v0.9.0
 [0.10.0]: https://github.com/altmetric/php-identifiers/releases/tag/v0.10.0
 [1.0.0]: https://github.com/altmetric/php-identifiers/releases/tag/v1.0.0
+[1.0.1]: https://github.com/altmetric/php-identifiers/releases/tag/v1.0.1
 [0.10.1]: https://github.com/altmetric/php-identifiers/releases/tag/v0.10.1

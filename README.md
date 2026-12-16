@@ -3,7 +3,7 @@
 Collection of utilities related to the extraction, validation and normalization
 of various scholarly identifiers.
 
-**Current version:** 1.0.0
+**Current version:** 1.0.1
 **Supported PHP versions:** 7.2+
 
 ## Installation

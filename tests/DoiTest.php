@@ -161,6 +161,36 @@ class DoiTest extends \PHPUnit\Framework\TestCase
         );
     }
 
+    public function testExtractsDoisWhoseSuffixContinuesAfterBalancedParentheses()
+    {
+        $dois = [
+            '10.6133/apjcn.201811_27(6).0004',
+            '10.6133/apjcn.202212_31(4).0001',
+            '10.14455/isec.2022.9(2).str-31',
+            '10.6180/jase.202009_23(3).0001',
+        ];
+
+        foreach ($dois as $doi) {
+            $this->assertEquals([$doi], Doi::extract($doi));
+        }
+    }
+
+    public function testExtractsDoisContinuingAfterBalancedParenthesesFromWithinParentheses()
+    {
+        $this->assertEquals(
+            ['10.6133/apjcn.201811_27(6).0004'],
+            Doi::extract('(10.6133/apjcn.201811_27(6).0004)')
+        );
+    }
+
+    public function testDiscardsTrailingPunctuationFromDoisContinuingAfterBalancedParentheses()
+    {
+        $this->assertEquals(
+            ['10.6133/apjcn.201811_27(6).0004'],
+            Doi::extract('This is an example of a DOI: 10.6133/apjcn.201811_27(6).0004.')
+        );
+    }
+
     public function testExtractsDoisFromCrossrefSample()
     {
         foreach (file(__DIR__ . '/fixtures/dois.txt') as $line) {

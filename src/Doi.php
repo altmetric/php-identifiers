@@ -22,9 +22,11 @@ class Doi
             # DOI suffix
             \S+;2-[\#0-9a-z] # Early Wiley suffix
             |
-            \S+              # Suffix...
-            \([^\s)]+\)      # Ending in balanced parentheses...
-            (?![^\s\p{P}])   # Not followed by more suffix
+            (?>              # Atomic, only to avoid quadratic backtracking
+                \S+          # Suffix...
+                \([^\s)]+\)  # Ending in balanced parentheses...
+            )
+            (?!\p{P}*+\S)    # Not followed by more suffix
             |
             \S+(?!\s)\p{^P}  # Suffix ending in non-punctuation
         )
